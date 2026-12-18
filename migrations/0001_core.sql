@@ -1,0 +1,26 @@
+CREATE TABLE users(id TEXT PRIMARY KEY,username TEXT NOT NULL UNIQUE COLLATE NOCASE,role TEXT NOT NULL CHECK(role IN ('direktur','admin')),password TEXT NOT NULL);
+CREATE TABLE sessions(id TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES users(id),csrf TEXT NOT NULL,expires INTEGER NOT NULL);
+CREATE INDEX sessions_expiry ON sessions(expires);
+CREATE TABLE rate_limits(key TEXT PRIMARY KEY,count INTEGER NOT NULL,expires INTEGER NOT NULL);
+CREATE TABLE workers(dataset TEXT NOT NULL CHECK(dataset IN ('DEMO','LIVE')),id TEXT NOT NULL,name TEXT NOT NULL,position TEXT NOT NULL,PRIMARY KEY(dataset,id));
+CREATE TABLE sites(dataset TEXT NOT NULL,id TEXT NOT NULL,name TEXT NOT NULL,kind TEXT NOT NULL,latitude REAL NOT NULL,longitude REAL NOT NULL,PRIMARY KEY(dataset,id));
+CREATE TABLE geofences(dataset TEXT NOT NULL,site_id TEXT NOT NULL,radius REAL NOT NULL,PRIMARY KEY(dataset,site_id),FOREIGN KEY(dataset,site_id) REFERENCES sites(dataset,id));
+CREATE TABLE schedules(dataset TEXT NOT NULL,worker_id TEXT NOT NULL,settings TEXT NOT NULL,PRIMARY KEY(dataset,worker_id),FOREIGN KEY(dataset,worker_id) REFERENCES workers(dataset,id));
+CREATE TABLE devices(id TEXT PRIMARY KEY,token_hash TEXT NOT NULL,dataset TEXT NOT NULL CHECK(dataset='LIVE'),worker_id TEXT NOT NULL,FOREIGN KEY(dataset,worker_id) REFERENCES workers(dataset,id));
+CREATE TABLE tracking_points(dataset TEXT NOT NULL,worker_id TEXT NOT NULL,event_id TEXT NOT NULL,device_id TEXT NOT NULL,latitude REAL NOT NULL,longitude REAL NOT NULL,timestamp INTEGER NOT NULL,speed REAL NOT NULL,accuracy REAL NOT NULL,received_at INTEGER NOT NULL,PRIMARY KEY(dataset,device_id,event_id),FOREIGN KEY(dataset,worker_id) REFERENCES workers(dataset,id));
+CREATE INDEX points_time ON tracking_points(dataset,timestamp,worker_id);
+CREATE INDEX points_retention ON tracking_points(received_at);
+CREATE TABLE anomaly_rules(dataset TEXT PRIMARY KEY,settings TEXT NOT NULL);
+CREATE TABLE anomalies(id TEXT PRIMARY KEY,dataset TEXT NOT NULL,worker_id TEXT NOT NULL,code TEXT NOT NULL,severity TEXT NOT NULL,reason TEXT NOT NULL,recommendation TEXT NOT NULL,since INTEGER NOT NULL,detected_at INTEGER NOT NULL,evidence TEXT NOT NULL,ack_at INTEGER,ack_by TEXT,resolved_at INTEGER,resolved_by TEXT,note TEXT);
+CREATE UNIQUE INDEX active_code ON anomalies(dataset,worker_id,code) WHERE resolved_at IS NULL;
+CREATE INDEX anomalies_scope ON anomalies(dataset,detected_at DESC);
+CREATE TABLE status_history(id TEXT PRIMARY KEY,dataset TEXT NOT NULL,status TEXT NOT NULL,at INTEGER NOT NULL,summary TEXT NOT NULL);
+CREATE INDEX history_scope ON status_history(dataset,at DESC);
+CREATE TABLE snapshots(dataset TEXT PRIMARY KEY,version INTEGER NOT NULL DEFAULT 0,summary TEXT,workers TEXT);
+INSERT INTO snapshots(dataset) VALUES ('DEMO'),('LIVE');
+CREATE TABLE version_guard(ok INTEGER CHECK(ok=1));
+CREATE TABLE simulation_settings(id INTEGER PRIMARY KEY CHECK(id=1),state TEXT NOT NULL,now INTEGER NOT NULL,interval_minutes INTEGER NOT NULL,probability REAL NOT NULL,seed INTEGER NOT NULL,last_tick INTEGER NOT NULL DEFAULT 0);
+INSERT INTO simulation_settings VALUES(1,'stopped',strftime('%s','2026-12-14 00:00:00')*1000,2,0.15,42,0);
+CREATE TABLE audit_logs(id INTEGER PRIMARY KEY,dataset TEXT,actor TEXT NOT NULL,action TEXT NOT NULL,at INTEGER NOT NULL);
+CREATE INDEX audit_recent ON audit_logs(id DESC);
+
