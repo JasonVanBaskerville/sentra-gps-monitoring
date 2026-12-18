@@ -1,17 +1,84 @@
+<div align="center">
+
 # SENTRA
+### Smart Employee Tracking & Risk Alert
 
-SENTRA (Smart Employee Tracking & Risk Alert) adalah MVP monitoring operasional
-personel berbasis jadwal, geofence dan GPS. Aplikasi mencakup dashboard direktur,
-ruang admin, simulator DEMO, API ingestion GPS LIVE, audit log, PWA dan Web Push.
-Temuan bersifat indikatif dan memerlukan verifikasi manusia.
+**Pantau kondisi operasional. Terima peringatan. Fokus pada keputusan.**
 
-## Stack
+*GPS-based workforce monitoring & executive early warning system*
 
-React, Vite, TypeScript, Tailwind CSS, Cloudflare Workers, D1, Static Assets,
-Cron Triggers, Leaflet/OpenStreetMap, Web Push/VAPID, Vitest dan Playwright.
-Rule engine tetap berfungsi tanpa API AI.
+![Status](https://img.shields.io/badge/Status-MVP-176B55?style=flat-square)
+![React](https://img.shields.io/badge/React-Frontend-149ECA?style=flat-square&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-Workers-F38020?style=flat-square&logo=cloudflare&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-Web%20Push-5145CD?style=flat-square)
 
-## Menjalankan lokal
+[**Buka aplikasi SENTRA**](https://sentra-monitoring.jasonchristiawan3.workers.dev) · [Panduan pengguna](docs/PANDUAN_PENGGUNA.md) · [Status proyek](docs/PROJECT_STATUS.md)
+
+</div>
+
+---
+
+## 🎯 Mengapa SENTRA?
+
+Pengawasan personel di beberapa lokasi kerja membutuhkan informasi yang cepat, tetapi direktur tidak seharusnya terus-menerus memeriksa peta dan dashboard. SENTRA mengubah data GPS, jadwal kerja, dan geofence menjadi indikator operasional yang mudah dipahami serta peringatan yang dapat ditindaklanjuti.
+
+SENTRA dikembangkan sebagai MVP untuk mendukung pengawasan berbasis pengecualian (*management by exception*): perhatian manajemen diarahkan pada kondisi yang membutuhkan keputusan.
+
+## 🚦 Tiga indikator, satu keputusan
+
+| Status | Makna | Tindakan direktur |
+| :--- | :--- | :--- |
+| 🟢 **NORMAL** | Tidak ada anomali aktif | Lanjutkan aktivitas rutin |
+| 🟡 **PERHATIAN** | Kondisi memerlukan pemeriksaan | Buka detail dan konfirmasi |
+| 🔴 **KRITIS** | Anomali prioritas tinggi | Segera periksa dan tindak lanjuti |
+
+> Temuan sistem bersifat indikatif, bukan bukti pelanggaran. Keputusan terhadap personel tetap memerlukan verifikasi manusia.
+
+## ✨ Fitur utama
+
+| Fitur | Manfaat |
+| :--- | :--- |
+| Dashboard direktur | Ringkasan status, detail anomali dan lokasi GPS |
+| Web Push & PWA | Peringatan pada perangkat yang mendukung push, termasuk ketika aplikasi ditutup, sesuai izin sistem |
+| Simulator DEMO | Pengujian manual dan otomatis tanpa perangkat GPS fisik |
+| Geofencing & jadwal | Evaluasi posisi terhadap lokasi penugasan dan waktu kerja |
+| Ruang admin | Pengelolaan simulasi dan konfigurasi monitoring |
+| API GPS LIVE | Jalur integrasi perangkat GPS perusahaan di masa depan |
+| Audit log | Mendukung penelusuran aktivitas sistem |
+
+## 🏗️ Cara kerja sistem
+
+```mermaid
+flowchart TD
+    A[Simulator GPS DEMO] --> C[Cloudflare Worker]
+    B[API GPS LIVE] --> C
+    C --> D[Validasi dan rule engine]
+    D --> E[(D1 Database)]
+    D --> F[Status operasional]
+    F --> G[Dashboard direktur]
+    F --> H[Web Push]
+    H --> I[Perangkat direktur]
+```
+
+Rule engine dapat berfungsi tanpa API AI berbayar. Aplikasi menggunakan infrastruktur cloud sehingga akses produksi tidak bergantung pada laptop pengembang.
+
+## 🛠️ Technology stack
+
+| Lapisan | Teknologi |
+| :--- | :--- |
+| Frontend | React, Vite, TypeScript, Tailwind CSS |
+| Backend & hosting | Cloudflare Workers, Static Assets, Cron Triggers |
+| Database | Cloudflare D1 |
+| Peta | Leaflet, OpenStreetMap |
+| Notifikasi | PWA, Service Worker, Web Push / VAPID |
+| Testing | Vitest, Playwright |
+
+## 📌 Status pengembangan
+
+SENTRA merupakan MVP dengan simulator DEMO dan jalur API GPS LIVE. Integrasi perangkat GPS fisik, validasi lapangan, dan konsistensi notifikasi lintas perangkat masih perlu dikonfirmasi sebelum penggunaan operasional penuh. Lihat [status proyek](docs/PROJECT_STATUS.md) dan [hasil pengujian](docs/TESTING.md) untuk perkembangan terbaru.
+
+## 🚀 Menjalankan secara lokal
 
 Persyaratan: Node.js `>=22.13.0`, npm, dan browser Chromium untuk E2E.
 
@@ -42,7 +109,7 @@ npm run dev
 Buka `http://localhost:8787`. Proses lokal memerlukan browser yang mendukung
 service worker; push hanya bekerja bila VAPID dan izin browser tersedia.
 
-## Validasi
+## 🧪 Pengujian & validasi
 
 ```powershell
 npm test
@@ -56,7 +123,7 @@ npm run e2e
 E2E memakai Worker lokal dan memerlukan migrasi D1 lokal. Detail dan checklist
 perangkat ada di [docs/TESTING.md](docs/TESTING.md).
 
-## Dokumentasi
+## 📚 Dokumentasi
 
 - [Panduan direktur dan admin](docs/PANDUAN_PENGGUNA.md)
 - [Deploy Cloudflare](docs/DEPLOYMENT.md)
@@ -64,3 +131,15 @@ perangkat ada di [docs/TESTING.md](docs/TESTING.md).
 - [Hasil dan skenario pengujian](docs/TESTING.md)
 - [Status dan pekerjaan tersisa](docs/PROJECT_STATUS.md)
 - [Konteks pengembangan](AGENTS.md)
+
+---
+
+## 👤 Pengembang
+
+**Jason Christiawan** — Pengembangan solusi digital untuk monitoring operasional dan pengambilan keputusan manajemen.
+
+<div align="center">
+
+**SENTRA — From operational data to actionable alerts.**
+
+</div>
