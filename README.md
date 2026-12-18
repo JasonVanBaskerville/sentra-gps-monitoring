@@ -35,6 +35,21 @@ SENTRA dikembangkan sebagai MVP untuk mendukung pengawasan berbasis pengecualian
 
 > Temuan sistem bersifat indikatif, bukan bukti pelanggaran. Keputusan terhadap personel tetap memerlukan verifikasi manusia.
 
+
+
+## 🎬 Demonstrasi Produk
+
+Lihat SENTRA beraksi — mulai dari simulasi GPS dan deteksi anomali hingga notifikasi waktu nyata (real-time) bagi para eksekutif.
+
+[![Tonton Demonstrasi Produk SENTRA](https://img.youtube.com/vi/9ro92P_-9g4/hqdefault.jpg)](https://www.youtube.com/watch?v=9ro92P_-9g4)
+
+[▶ Tonton demonstrasi lengkapnya di YouTube](https://www.youtube.com/watch?v=9ro92P_-9g4)
+
+> Demonstrasi ini menggunakan data GPS simulasi.
+
+
+
+
 ## ✨ Fitur utama
 
 | Fitur | Manfaat |
